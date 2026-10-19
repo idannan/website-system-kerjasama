@@ -74,7 +74,7 @@
           Mitra Industri
         </a>
 
-        <a href="{{ url('/#kontak') }}" class="hover:text-white">Kontak Kami</a>
+        <a href="{{ url('/kontak') }}" class="hover:text-white">Kontak</a>
       </nav>
 
       <!-- Search + CTA -->
@@ -126,7 +126,7 @@
     <a href="{{ url('/#berita') }}" class="block py-2">Berita</a>
     <a href="{{ url('/#layanan') }}" class="block py-2">Layanan Kerja Sama</a>
     <a href="#" class="block py-2">Mitra Industri</a>
-    <a href="{{ url('/#kontak') }}" class="block py-2">Kontak Kami</a>
+    <a href="{{ url('/#kontak') }}" class="block py-2">Kontak</a>
 
     <div class="pt-3">
       @auth

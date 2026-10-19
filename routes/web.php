@@ -8,6 +8,7 @@ use App\Models\Mou;
 use App\Models\Perusahaan;
 use App\Models\ProgramKerjasama;
 use App\Models\Rekrutmen;
+use App\Http\Controllers\KontakController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +19,10 @@ Route::get('/', function () {
 Route::view('/testimoni', 'testimoni')->name('testimoni');
 Route::view('/berita', 'berita')->name('berita');
 Route::view('/mitra', 'mitra')->name('mitra');
-
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
+Route::post('/kontak', [KontakController::class, 'kirim'])
+    ->middleware('throttle:5,1')
+    ->name('kontak.kirim');
 Route::get('/dashboard', function () {
     $user = Auth::user();
 
