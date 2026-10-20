@@ -38,6 +38,28 @@ class PerusahaanTest extends TestCase
         }
     }
 
+    public function test_index_offers_card_and_table_view_toggle(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $company = Perusahaan::factory()->create();
+
+        $this->actingAs($admin)->get(route('perusahaan.index'))
+            ->assertOk()
+            ->assertSee('title="Tampilan kartu"', false)
+            ->assertSee('title="Tampilan tabel"', false)
+            ->assertSee($company->nama_perusahaan);
+    }
+
+    public function test_index_empty_state_shows_add_prompt(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->get(route('perusahaan.index'))
+            ->assertOk()
+            ->assertSee('Belum ada data perusahaan mitra.')
+            ->assertSee(route('perusahaan.create'), false);
+    }
+
     public function test_create_page_loads(): void
     {
         $admin = User::factory()->admin()->create();

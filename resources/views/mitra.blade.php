@@ -69,19 +69,6 @@
 
 @section('content')
 @php
-  // Data contoh — ganti dengan data dari database (mis. $mitras dari controller).
-  $kategori = ['otomotif' => 'Otomotif', 'manufaktur' => 'Manufaktur', 'teknologi' => 'Teknologi & TI', 'jasa' => 'Jasa & Bisnis'];
-  $mitras = [
-    ['nama' => 'PT Astra Otoparts',            'kat' => 'otomotif',   'prog' => 'Teknik Kendaraan Ringan',  'tipe' => ['PKL', 'Rekrutmen'],           'tahun' => 2022],
-    ['nama' => 'PT Toyota Motor Manufacturing','kat' => 'otomotif',   'prog' => 'Teknik Kendaraan Ringan',  'tipe' => ['PKL', 'Kunjungan Industri'],  'tahun' => 2021],
-    ['nama' => 'PT Manufaktur Nusantara',      'kat' => 'manufaktur', 'prog' => 'Teknik Pemesinan',         'tipe' => ['Teaching Factory', 'PKL'],    'tahun' => 2023],
-    ['nama' => 'PT Fabrikasi Mandiri',         'kat' => 'manufaktur', 'prog' => 'Teknik Pengelasan',        'tipe' => ['PKL', 'Guru Tamu'],           'tahun' => 2022],
-    ['nama' => 'PT Teknologi Karya Digital',   'kat' => 'teknologi',  'prog' => 'Teknik Komputer & Jaringan','tipe' => ['Magang', 'Guru Tamu'],        'tahun' => 2023],
-    ['nama' => 'PT Solusi Jaringan Prima',     'kat' => 'teknologi',  'prog' => 'Teknik Komputer & Jaringan','tipe' => ['PKL', 'Sertifikasi'],         'tahun' => 2024],
-    ['nama' => 'Bank Mitra Sejahtera',         'kat' => 'jasa',       'prog' => 'Akuntansi',                'tipe' => ['PKL', 'Rekrutmen'],           'tahun' => 2022],
-    ['nama' => 'PT Logistik Bersama',          'kat' => 'jasa',       'prog' => 'Manajemen Perkantoran',    'tipe' => ['PKL', 'Kunjungan Industri'],  'tahun' => 2024],
-    ['nama' => 'CV Kreasi Niaga',              'kat' => 'jasa',       'prog' => 'Bisnis Daring & Pemasaran','tipe' => ['Magang', 'Guru Tamu'],        'tahun' => 2023],
-  ];
   $bentuk = [
     ['PKL & Magang',        'fa-user-graduate',  'Penempatan siswa praktik kerja lapangan di lingkungan industri nyata.'],
     ['Teaching Factory',    'fa-industry',       'Pembelajaran berbasis produksi dengan standar dan kurikulum industri.'],
@@ -92,10 +79,10 @@
 
 <!-- ============ HEADER HALAMAN ============ -->
 @php
-  $net = ['AO','TM','MN','FM','TK','SJ','BM','LB'];
+  $net = $inisialJaringan->all();
   $nodes = [];
   foreach ($net as $i => $lbl) {
-    $ang = deg2rad(-90 + $i * (360 / count($net)));
+    $ang = deg2rad(-90 + $i * (360 / max(count($net), 1)));
     $nodes[] = ['x' => round(200 + 140 * cos($ang), 1), 'y' => round(200 + 140 * sin($ang), 1), 'l' => $lbl, 'd' => round($i * 0.45, 2)];
   }
 @endphp
@@ -117,6 +104,7 @@
     </div>
 
     <!-- Jaringan: SMK di pusat, mitra mengelilingi -->
+    @if (count($net) > 0)
     <div class="relative mx-auto w-full max-w-[380px] lg:max-w-[440px]" aria-hidden="true">
       <svg viewBox="0 0 400 400" class="w-full h-auto overflow-visible">
         <circle class="net-ring" cx="200" cy="200" r="175"/>
@@ -136,6 +124,7 @@
         <text x="200" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#0f3c82" style="font-family:inherit">Kosgoro</text>
       </svg>
     </div>
+    @endif
 
   </div>
 </section>
@@ -143,18 +132,15 @@
 <!-- ============ STATISTIK (dalam kalimat) ============ -->
 <section class="max-w-5xl mx-auto px-6 py-20">
   <p id="kalimat" class="kalimat font-heading font-semibold text-2xl md:text-4xl text-primary-dark leading-[1.5] md:leading-[1.6]">
-    Bersama <span class="kalimat-num text-accent"><span class="stat-num" data-count="86">0</span></span> mitra
-    dan <span class="kalimat-num text-accent"><span class="stat-num" data-count="12">0</span></span> program berjalan,
-    sekitar <span class="kalimat-num text-accent"><span class="stat-num" data-count="420">0</span></span> siswa
-    praktik di industri setiap tahun, dan <span class="kalimat-num text-accent"><span class="stat-num" data-count="98">0</span>%</span>
-    di antaranya sudah tertempatkan.
+    Bersama <span class="kalimat-num text-accent"><span class="stat-num" data-count="{{ $statistik['mitra_aktif'] }}">0</span></span> mitra aktif
+    dan <span class="kalimat-num text-accent"><span class="stat-num" data-count="{{ $statistik['mitra_terdahulu'] }}">0</span></span> mitra terdahulu,
+    <span class="kalimat-num text-accent"><span class="stat-num" data-count="{{ $statistik['program'] }}">0</span></span> program berjalan,
+    dan <span class="kalimat-num text-accent"><span class="stat-num" data-count="{{ $statistik['lowongan'] }}">0</span></span> lowongan terbuka
+    untuk menyiapkan lulusan kami bekerja di industri.
   </p>
 </section>
 
 <!-- ============ DAFTAR MITRA ============ -->
-@php
-  $hitung = collect($mitras)->countBy('kat');
-@endphp
 <section id="daftar-mitra" class="max-w-7xl mx-auto px-6 pb-24">
 
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
@@ -162,17 +148,37 @@
       <h2 class="font-heading font-bold text-3xl md:text-4xl text-primary-dark">Daftar Mitra</h2>
       <p class="text-ink/60 mt-2 text-sm">Arahkan kursor ke sebuah nama untuk melihat program dan bentuk kerja samanya.</p>
     </div>
-    <label class="relative block w-full md:w-72">
-      <i class="fa-solid fa-magnifying-glass absolute left-0 top-1/2 -translate-y-1/2 text-ink/40 text-sm"></i>
-      <input id="mitra-search" type="search" placeholder="Cari nama mitra" class="w-full bg-transparent border-b-2 border-black/10 focus:border-primary pl-7 pb-2 pt-1 text-sm outline-none transition-colors">
-    </label>
+    @if ($mitras->isNotEmpty())
+    <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center md:w-auto">
+      <label class="relative block w-full md:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-0 top-1/2 -translate-y-1/2 text-ink/40 text-sm"></i>
+        <input id="mitra-search" type="search" placeholder="Cari nama mitra" class="w-full bg-transparent border-b-2 border-black/10 focus:border-primary pl-7 pb-2 pt-1 text-sm outline-none transition-colors">
+      </label>
+      <label class="relative block w-full sm:w-44">
+        <i class="fa-solid fa-filter absolute left-0 top-1/2 -translate-y-1/2 text-ink/40 text-xs"></i>
+        <select id="mitra-status" class="w-full appearance-none bg-transparent border-b-2 border-black/10 focus:border-primary pl-6 pb-2 pt-1 text-sm outline-none transition-colors">
+          <option value="all">Semua status</option>
+          <option value="aktif">Mitra Aktif</option>
+          <option value="non-aktif">Mitra Terdahulu</option>
+        </select>
+        <i class="fa-solid fa-chevron-down pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink/40 text-xs"></i>
+      </label>
+    </div>
+    @endif
   </div>
 
+  @if ($mitras->isEmpty())
+    <div class="border-t border-black/10 text-center py-16 text-ink/50">
+      <i class="fa-solid fa-handshake text-3xl opacity-40"></i>
+      <p class="font-heading font-semibold mt-3">Belum ada mitra terdaftar</p>
+      <p class="text-sm mt-1">Daftar mitra industri akan tampil di sini seiring kerja sama dibuka.</p>
+    </div>
+  @else
   <!-- Tab bidang dengan indikator yang bergeser -->
   <div class="relative flex flex-wrap gap-x-8 gap-y-2 border-b border-black/10" id="mitra-tabs">
-    <button type="button" data-filter="all" class="tab-btn is-active pb-3 font-heading font-semibold text-ink/50 aria-selected:text-primary-dark">Semua <sup class="text-xs">{{ count($mitras) }}</sup></button>
-    @foreach ($kategori as $key => $label)
-      <button type="button" data-filter="{{ $key }}" class="tab-btn pb-3 font-heading font-semibold text-ink/50">{{ $label }} <sup class="text-xs">{{ $hitung[$key] ?? 0 }}</sup></button>
+    <button type="button" data-filter="all" class="tab-btn is-active pb-3 font-heading font-semibold text-ink/50 aria-selected:text-primary-dark">Semua <sup class="text-xs">{{ $mitras->count() }}</sup></button>
+    @foreach ($kategori as $bidang => $jumlah)
+      <button type="button" data-filter="{{ $bidang }}" class="tab-btn pb-3 font-heading font-semibold text-ink/50">{{ $bidang }} <sup class="text-xs">{{ $jumlah }}</sup></button>
     @endforeach
     <span id="tab-ind"></span>
   </div>
@@ -181,24 +187,30 @@
   <div id="mitra-list" class="wow animate__animated animate__fadeIn">
     @foreach ($mitras as $i => $m)
       @php
-        $init = collect(explode(' ', preg_replace('/^(PT|CV)\s+/', '', $m['nama'])))->take(2)->map(fn($w) => mb_substr($w, 0, 1))->implode('');
         $warm = $i % 2 === 1;
       @endphp
-      <div class="mitra-row group border-b border-black/10 cursor-default" tabindex="0"
-           data-cat="{{ $m['kat'] }}" data-name="{{ strtolower($m['nama']) }}"
-           data-ini="{{ $init }}" data-warm="{{ $warm ? 1 : 0 }}" data-prog="{{ $m['prog'] }}"
-           data-tipe="{{ implode('|', $m['tipe']) }}" data-tahun="{{ $m['tahun'] }}">
+      <a href="{{ route('mitra.show', $m['id']) }}" class="mitra-row group block border-b border-black/10 cursor-pointer {{ $m['aktif'] ? '' : 'opacity-60' }}" tabindex="0"
+         data-cat="{{ $m['bidang'] }}" data-name="{{ strtolower($m['nama']) }}"
+         data-ini="{{ $m['inisial'] }}" data-warm="{{ $warm ? 1 : 0 }}" data-kota="{{ $m['kota'] }}"
+         data-aktif="{{ $m['aktif'] ? 1 : 0 }}"
+         data-logo="{{ $m['logo'] ? Storage::url($m['logo']) : '' }}"
+         data-tipe="{{ implode('|', $m['tipe']) }}" data-tahun="{{ $m['tahun'] }}">
         <span class="row-fill bg-primary-dark"></span>
         <div class="row-body relative z-10 grid md:grid-cols-[1fr_11rem_16rem_3rem] items-center gap-x-6 gap-y-1 py-6 md:py-7 px-1 md:px-3">
-          <h3 class="row-name font-heading font-semibold text-xl md:text-2xl text-ink group-hover:text-white group-focus-visible:text-white leading-snug">{{ $m['nama'] }}</h3>
-          <p class="text-sm font-heading font-semibold text-primary group-hover:text-accent group-focus-visible:text-accent">{{ $kategori[$m['kat']] }}</p>
-          <p class="text-sm text-ink/60 group-hover:text-white/80 group-focus-visible:text-white/80">{{ $m['prog'] }}</p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 class="row-name font-heading font-semibold text-xl md:text-2xl text-ink group-hover:text-white group-focus-visible:text-white leading-snug">{{ $m['nama'] }}</h3>
+            <span class="inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold {{ $m['aktif'] ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700' }}">
+              {{ $m['aktif'] ? 'Aktif' : 'Non-Aktif' }}
+            </span>
+          </div>
+          <p class="text-sm font-heading font-semibold text-primary group-hover:text-accent group-focus-visible:text-accent">{{ $m['bidang'] }}</p>
+          <p class="text-sm text-ink/60 group-hover:text-white/80 group-focus-visible:text-white/80">{{ $m['kota'] }}</p>
           <span class="row-arrow hidden md:flex w-10 h-10 rounded-full border border-black/15 text-ink/60 group-hover:text-white group-hover:border-white/50 items-center justify-center justify-self-end">
             <i class="fa-solid fa-arrow-right text-sm"></i>
           </span>
-          <p class="md:hidden text-xs text-ink/50 mt-1">Mitra sejak {{ $m['tahun'] }} &nbsp;·&nbsp; {{ implode(', ', $m['tipe']) }}</p>
+          <p class="md:hidden text-xs text-ink/50 mt-1">Mitra sejak {{ $m['tahun'] }} &nbsp;·&nbsp; {{ $m['kota'] }}</p>
         </div>
-      </div>
+      </a>
     @endforeach
   </div>
 
@@ -206,6 +218,7 @@
     <p class="font-heading font-semibold">Mitra tidak ditemukan</p>
     <p class="text-sm mt-1">Coba kata kunci atau bidang lain.</p>
   </div>
+  @endif
 </section>
 
 <!-- Pratinjau yang mengikuti kursor -->
@@ -217,6 +230,7 @@
         <div>
           <p class="text-xs text-ink/50">Mitra sejak</p>
           <p id="peek-year" class="font-heading font-bold text-2xl text-primary-dark leading-none mt-1"></p>
+          <span id="peek-status" class="mt-2 inline-block rounded-full px-2.5 py-1 text-xs font-semibold"></span>
         </div>
       </div>
       <p id="peek-prog" class="font-heading font-semibold text-sm text-ink mt-4"></p>
@@ -293,9 +307,11 @@
     var tabs = [].slice.call(document.querySelectorAll('.tab-btn'));
     var ind = document.getElementById('tab-ind');
     var search = document.getElementById('mitra-search');
+    var statusSel = document.getElementById('mitra-status');
     var empty = document.getElementById('mitra-empty');
     var list = document.getElementById('mitra-list');
     var cat = 'all';
+    if (!search || !statusSel || !list) return;
 
     /* indikator tab */
     function moveInd() {
@@ -307,9 +323,11 @@
 
     /* filter + cari */
     function apply() {
-      var q = search.value.trim().toLowerCase(), shown = 0;
+      var q = search.value.trim().toLowerCase(), st = statusSel.value, shown = 0;
       rows.forEach(function (el) {
-        var ok = (cat === 'all' || el.dataset.cat === cat) && el.dataset.name.indexOf(q) !== -1;
+        var ok = (cat === 'all' || el.dataset.cat === cat)
+          && el.dataset.name.indexOf(q) !== -1
+          && (st === 'all' || (st === 'aktif') === (el.dataset.aktif === '1'));
         if (ok) {
           shown++;
           if (el.classList.contains('is-hidden')) {
@@ -330,6 +348,7 @@
       });
     });
     search.addEventListener('input', apply);
+    statusSel.addEventListener('change', apply);
     window.addEventListener('resize', moveInd);
     window.addEventListener('load', moveInd);
     moveInd();
@@ -340,6 +359,7 @@
     var peek = document.getElementById('mitra-peek'), tilt = document.getElementById('peek-tilt');
     var logo = document.getElementById('peek-logo'), prog = document.getElementById('peek-prog');
     var year = document.getElementById('peek-year'), tipe = document.getElementById('peek-tipe');
+    var peekStatus = document.getElementById('peek-status');
     var tx = 0, ty = 0, lx = 0, ly = 0, vx = 0, running = false, inside = false;
 
     function loop() {
@@ -351,12 +371,22 @@
     }
     function fill(el) {
       var warm = el.dataset.warm === '1';
-      logo.textContent = el.dataset.ini;
-      logo.className = 'w-16 h-16 rounded-2xl text-white flex items-center justify-center font-heading font-bold text-xl shrink-0 bg-gradient-to-br ' + (warm ? 'from-accent to-[#c97c47]' : 'from-primary to-primary-light');
-      year.textContent = el.dataset.tahun; prog.textContent = el.dataset.prog;
-      tipe.innerHTML = el.dataset.tipe.split('|').map(function (t) {
+      if (el.dataset.logo) {
+        logo.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = el.dataset.logo; img.alt = ''; img.className = 'w-16 h-16 rounded-2xl object-cover shrink-0';
+        logo.appendChild(img);
+      } else {
+        logo.textContent = el.dataset.ini;
+        logo.className = 'w-16 h-16 rounded-2xl text-white flex items-center justify-center font-heading font-bold text-xl shrink-0 bg-gradient-to-br ' + (warm ? 'from-accent to-[#c97c47]' : 'from-primary to-primary-light');
+      }
+      year.textContent = el.dataset.tahun;
+      peekStatus.textContent = el.dataset.aktif === '1' ? 'Mitra Aktif' : 'Mitra Terdahulu';
+      peekStatus.className = 'mt-2 inline-block rounded-full px-2.5 py-1 text-xs font-semibold ' + (el.dataset.aktif === '1' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700');
+      prog.textContent = el.dataset.kota ? 'Berkantor di ' + el.dataset.kota : '';
+      tipe.innerHTML = el.dataset.tipe ? el.dataset.tipe.split('|').map(function (t) {
         return '<span class="text-[11px] text-ink/70 bg-paper border border-black/5 rounded-full px-2.5 py-1">' + t + '</span>';
-      }).join('');
+      }).join('') : '';
     }
     function pos(e) {
       var w = 270, h = peek.offsetHeight || 190;

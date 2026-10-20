@@ -35,6 +35,42 @@
         </div>
     @endif
 
+    {{-- Perusahaan Mitra (admin & staff) --}}
+    @if (! empty($stats))
+        <div class="mt-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-heading text-lg font-bold text-ink">Perusahaan Mitra</h2>
+                    <p class="mt-0.5 text-sm text-ink/55">
+                        @if ($totalMitra > 0)
+                            Menampilkan {{ $mitraTerbaru->count() }} dari {{ $totalMitra }} mitra terdaftar.
+                        @else
+                            Belum ada perusahaan mitra yang terdaftar.
+                        @endif
+                    </p>
+                </div>
+                <a href="{{ route('perusahaan.index') }}"
+                   class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">
+                    Lihat Semua <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            @if ($mitraTerbaru->isEmpty())
+                <div class="mt-4 rounded-2xl border border-dashed border-black/10 bg-white/60 p-8 text-center">
+                    <i class="fa-solid fa-building text-2xl text-ink/30"></i>
+                    <p class="mt-2 font-heading font-semibold text-ink/70">Belum ada data perusahaan mitra.</p>
+                    <p class="mt-1 text-sm text-ink/50">Tambahkan perusahaan pertama melalui halaman Manajemen Perusahaan Mitra.</p>
+                </div>
+            @else
+                <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    @foreach ($mitraTerbaru as $perusahaan)
+                        <x-perusahaan-card :perusahaan="$perusahaan" />
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    @endif
+
     {{-- Informasi perusahaan (industri) --}}
     @if (Auth::user()->isIndustri())
         <div class="mt-6 rounded-2xl border border-black/5 bg-white p-6 shadow-[0_10px_30px_-24px_rgba(11,62,133,.5)]">

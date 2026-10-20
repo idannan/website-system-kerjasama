@@ -64,6 +64,62 @@ class RoleAccessTest extends TestCase
             ->assertSee('MoU Aktif');
     }
 
+    public function test_admin_dashboard_shows_latest_partner_companies(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $oldest = Perusahaan::factory()->create([
+            'nama_perusahaan' => 'PT Mitra Paling Lama',
+            'created_at' => now()->subDays(30),
+        ]);
+        $latest = Perusahaan::factory()->create([
+            'nama_perusahaan' => 'PT Mitra Terbaru',
+            'created_at' => now(),
+        ]);
+        Perusahaan::factory()->count(5)->create(['created_at' => now()->subDays(10)]);
+
+        $this->actingAs($admin)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Menampilkan 6 dari 7 mitra terdaftar')
+            ->assertSee($latest->nama_perusahaan)
+            ->assertDontSee($oldest->nama_perusahaan)
+            ->assertSee(route('perusahaan.index'), false);
+    }
+
+    public function test_staff_dashboard_shows_partner_directory_section(): void
+    {
+        $staff = User::factory()->staff()->create();
+        Perusahaan::factory()->create();
+
+        $this->actingAs($staff)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Perusahaan Mitra')
+            ->assertSee('Lihat Semua');
+    }
+
+    public function test_industri_dashboard_does_not_show_partner_directory(): void
+    {
+        $industri = User::factory()->industri()->create();
+        Perusahaan::factory()->create();
+
+        $this->actingAs($industri)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertDontSee('Perusahaan Mitra')
+            ->assertDontSee('Lihat Semua');
+    }
+
+    public function test_admin_dashboard_shows_empty_state_without_partners(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Belum ada data perusahaan mitra.');
+    }
+
     public function test_industri_dashboard_shows_linked_company(): void
     {
         $perusahaan = Perusahaan::factory()->create();
