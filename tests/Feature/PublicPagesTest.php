@@ -21,7 +21,7 @@ class PublicPagesTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Masuk ke akun Anda')
+            ->assertSee('Pakai email yang didaftarkan administrator')
             ->assertSee('Lupa password?');
     }
 

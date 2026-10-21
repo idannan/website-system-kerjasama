@@ -362,7 +362,7 @@ flowchart TD
 
 ## user password dashboard
 Admin (Kepala BKK) 
-|admin@smkkosgoro.sch.id| |12345678|
+|admin@smkkosgoro.sch.id| |password|
 Staff (Staff Hubinas) 
 |staff@smkkosgoro.sch.id| |password|
 Industri (PIC Mitra Industri) 
