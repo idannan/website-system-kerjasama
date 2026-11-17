@@ -3,8 +3,9 @@
   <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
 
     <!-- Logo -->
-    <a href="{{ url('/') }}" class="flex items-center">
-      <img src="{{ asset('images/logo.png.webp') }}" alt="Logo SMK Kosgoro" class="h-14 md:h-16 w-auto object-contain">
+    <a href="{{ url('/') }}" class="flex items-center gap-3">
+      <img src="{{ asset('images/logo-doang.png') }}" alt="Logo SMK Kosgoro" class="h-12 md:h-14 w-auto object-contain">
+      <span class="font-heading font-bold text-primary text-xl md:text-2xl tracking-wide leading-none">HUBINAS &amp; BKK</span>
     </a>
 
     <!-- Kontak + sosial -->
@@ -106,10 +107,11 @@
 
     <!-- Mobile bar -->
     <div class="lg:hidden flex items-center justify-between h-14">
-      <a href="{{ url('/') }}" class="flex items-center">
-        <span class="h-9 px-2 rounded-lg bg-white flex items-center justify-center overflow-hidden">
-          <img src="{{ asset('images/logo.png.webp') }}" alt="Logo SMK Kosgoro" class="h-7 w-auto object-contain">
+      <a href="{{ url('/') }}" class="flex items-center gap-2">
+        <span class="h-9 w-9 rounded-lg bg-white flex items-center justify-center overflow-hidden">
+          <img src="{{ asset('images/logo-icon.png') }}" alt="Logo SMK Kosgoro" class="h-7 w-auto object-contain">
         </span>
+        <span class="font-heading font-bold text-white text-base tracking-wide leading-none">HUBINAS &amp; BKK</span>
       </a>
       <button id="mobileToggle" class="w-10 h-10 flex items-center justify-center text-white" aria-label="Buka menu">
         <i class="fa-solid fa-bars text-xl"></i>

@@ -3,9 +3,13 @@
 
   <div class="max-w-7xl mx-auto px-6 pt-16 pb-10 grid md:grid-cols-2 lg:grid-cols-5 gap-10">
     <div class="lg:col-span-2">
-      <a href="#beranda" class="inline-flex items-center mb-5">
-        <span class="h-16 px-4 rounded-xl bg-white flex items-center justify-center overflow-hidden shrink-0">
-          <img src="{{ asset('images/logo.png.webp') }}" alt="Logo SMK Kosgoro" class="h-10 w-auto object-contain">
+      <a href="#beranda" class="inline-flex items-center gap-3 mb-5">
+        <img src="{{ asset('images/logo-doang.png') }}" alt="Logo SMK Kosgoro" class="h-14 w-auto object-contain shrink-0">
+        <span class="leading-tight">
+          <span class="block font-heading font-extrabold text-3xl tracking-wide">
+            <span class="text-white">SMK</span> <span class="text-[#FDB827]">KOSGORO</span>
+          </span>
+          <span class="block font-heading font-semibold text-xs tracking-wide text-white/60">Sekolah Berwawasan Kebangsaan</span>
         </span>
       </a>
       <p class="text-sm leading-relaxed max-w-sm">Direktorat Kerja Sama, Hubungan Industri &amp; Alumni SMK Kosgoro — menjembatani lulusan vokasi dengan dunia usaha dan industri.</p>

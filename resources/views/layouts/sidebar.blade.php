@@ -3,11 +3,13 @@
        :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
 
     {{-- Brand --}}
-    <a href="{{ route('beranda') }}" class="flex items-center gap-3 border-b border-white/15 px-6 py-5">
-        <img src="{{ asset('images/logo.png.webp') }}" alt="Logo SMK Kosgoro" class="h-10 w-auto rounded-lg bg-white p-1">
-        <span class="font-heading text-[15px] font-bold leading-tight">
-            Sistem Kerjasama
-            <span class="block text-xs font-medium text-white/70">SMK Kosgoro '78</span>
+    <a href="{{ route('beranda') }}" class="flex items-center gap-3 border-b border-white/15 px-5 py-5">
+        <img src="{{ asset('images/logo-doang.png') }}" alt="Logo SMK Kosgoro" class="h-11 w-auto shrink-0 object-contain">
+        <span class="leading-tight">
+            <span class="block font-heading text-xl font-extrabold tracking-wide">
+                <span class="text-white">SMK</span> <span class="text-[#FDB827]">KOSGORO</span>
+            </span>
+            <span class="block font-heading text-xs font-medium text-white/70">Sistem Kerjasama</span>
         </span>
     </a>
 

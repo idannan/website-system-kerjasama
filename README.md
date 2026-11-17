@@ -332,7 +332,7 @@ flowchart TD
 ### 📝 Rekrutmen & Pendaftaran
 - Lowongan rekrutmen dari perusahaan mitra
 - Integrasi **Google Form** untuk pendaftaran
-- Jenis kerja: Fulltime, Parttime, Kontrak, Magang
+- Jeidnis kerja: Fulltime, Parttime, Kontrak, Magang
 - Batas pendaftaran & kuota
 
 ### 📁 Manajemen Dokumen
@@ -362,7 +362,7 @@ flowchart TD
 
 ## user password dashboard
 Admin (Kepala BKK) 
-|admin@smkkosgoro.sch.id| |12345678|
+|admin@smkkosgoro.sch.| |12345678|
 Staff (Staff Hubinas) 
 |staff@smkkosgoro.sch.id| |password|
 Industri (PIC Mitra Industri) 
