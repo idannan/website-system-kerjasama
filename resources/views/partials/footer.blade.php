@@ -26,19 +26,19 @@
       <ul class="space-y-2.5 text-sm">
         <li><a href="#" class="hover:text-white hover:pl-1 inline-block transition-all">Profil Sekolah</a></li>
         <li><a href="#" class="hover:text-white hover:pl-1 inline-block transition-all">Struktur Organisasi</a></li>
-        <li><a href="#layanan" class="hover:text-white hover:pl-1 inline-block transition-all">Layanan Kerja Sama</a></li>
-        <li><a href="#" class="hover:text-white hover:pl-1 inline-block transition-all">Mitra Industri</a></li>
-        <li><a href="#berita" class="hover:text-white hover:pl-1 inline-block transition-all">Berita &amp; Artikel</a></li>
+        <li><a href="{{ route('layanan') }}" class="hover:text-white hover:pl-1 inline-block transition-all">Layanan Kerja Sama</a></li>
+        <li><a href="{{ route('mitra') }}" class="hover:text-white hover:pl-1 inline-block transition-all">Mitra Industri</a></li>
+        <li><a href="{{ route('berita') }}" class="hover:text-white hover:pl-1 inline-block transition-all">Berita &amp; Artikel</a></li>
       </ul>
     </div>
 
     <div>
       <p class="font-heading font-semibold text-white mb-4">Layanan</p>
       <ul class="space-y-2.5 text-sm">
-        <li><a href="#layanan" class="hover:text-white hover:pl-1 inline-block transition-all">Ajukan Kerja Sama</a></li>
-        <li><a href="#layanan" class="hover:text-white hover:pl-1 inline-block transition-all">Sistem Penempatan PKL</a></li>
-        <li><a href="#layanan" class="hover:text-white hover:pl-1 inline-block transition-all">Dokumen &amp; Template</a></li>
-        <li><a href="#" class="hover:text-white hover:pl-1 inline-block transition-all">Jenis Kerja Sama</a></li>
+        <li><a href="{{ route('kontak') }}" class="hover:text-white hover:pl-1 inline-block transition-all">Ajukan Kerja Sama</a></li>
+        <li><a href="{{ route('layanan') }}#layanan-pkl" class="hover:text-white hover:pl-1 inline-block transition-all">Sistem Penempatan PKL</a></li>
+        <li><a href="{{ route('template.index') }}" class="hover:text-white hover:pl-1 inline-block transition-all">Dokumen &amp; Template</a></li>
+        <li><a href="{{ route('layanan') }}#jenis" class="hover:text-white hover:pl-1 inline-block transition-all">Jenis Kerja Sama</a></li>
       </ul>
     </div>
 

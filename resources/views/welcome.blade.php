@@ -305,7 +305,7 @@
         <a href="#kontak" class="bg-accent hover:bg-[#c97c47] text-white font-heading font-semibold px-6 py-3 rounded-full transition">
           Ajukan Kerja Sama
         </a>
-        <a href="#layanan" class="border border-white/40 hover:bg-white/10 font-heading font-semibold px-6 py-3 rounded-full transition">
+        <a href="{{ route('layanan') }}" class="border border-white/40 hover:bg-white/10 font-heading font-semibold px-6 py-3 rounded-full transition">
           Lihat Layanan
         </a>
       </div>

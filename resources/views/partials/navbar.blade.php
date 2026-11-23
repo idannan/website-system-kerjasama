@@ -51,20 +51,14 @@
         </a>
 
         <div class="dropdown relative py-2">
-          <button class="flex items-center gap-1 hover:text-white">
+          <button class="flex items-center gap-1 {{ request()->routeIs('layanan') ? 'text-white font-semibold' : 'hover:text-white' }}">
             Program Kerja Sama <i class="fa-solid fa-chevron-down text-[10px] mt-0.5"></i>
           </button>
           <div class="dropdown-panel absolute left-0 top-full w-72 bg-white rounded-xl shadow-xl border border-black/5 p-2 text-ink/80">
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
-              <i class="fa-solid fa-handshake w-4 text-primary/70"></i> Jenis Kerja Sama
-            </a>
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
-              <i class="fa-solid fa-route w-4 text-primary/70"></i> Alur &amp; Prosedur Pengajuan
-            </a>
-            <a href="{{ url('/#layanan') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
+            <a href="{{ route('layanan') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
               <i class="fa-solid fa-gears w-4 text-primary/70"></i> Layanan Kerja Sama
             </a>
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
+            <a href="{{ route('template.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-paper hover:text-primary">
               <i class="fa-regular fa-file-lines w-4 text-primary/70"></i> Dokumen &amp; Template
             </a>
           </div>
@@ -126,7 +120,8 @@
     <a href="#" class="block py-2">Profil Sekolah</a>
     <a href="#" class="block py-2">Struktur Organisasi</a>
     <a href="{{ url('/#berita') }}" class="block py-2">Berita</a>
-    <a href="{{ url('/#layanan') }}" class="block py-2">Layanan Kerja Sama</a>
+    <a href="{{ route('layanan') }}" class="block py-2 {{ request()->routeIs('layanan') ? 'text-primary font-semibold' : '' }}">Layanan Kerja Sama</a>
+    <a href="{{ route('template.index') }}" class="block py-2 {{ request()->routeIs('template.*') ? 'text-primary font-semibold' : '' }}">Dokumen &amp; Template</a>
     <a href="#" class="block py-2">Mitra Industri</a>
     <a href="{{ url('/#kontak') }}" class="block py-2">Kontak</a>
 

@@ -2,10 +2,17 @@
 
 use App\Enums\MouStatus;
 use App\Enums\RekrutmenStatus;
+use App\Http\Controllers\DokumenController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\MitraController;
+use App\Http\Controllers\MouController;
 use App\Http\Controllers\PerusahaanController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgramKerjasamaController;
+use App\Http\Controllers\RekrutmenController;
+use App\Http\Controllers\TemplateDokumenController;
+use App\Http\Controllers\TestimoniAdminController;
+use App\Http\Controllers\TestimoniPublikController;
 use App\Models\Mou;
 use App\Models\Perusahaan;
 use App\Models\ProgramKerjasama;
@@ -17,10 +24,16 @@ Route::get('/', function () {
     return view('welcome');
 })->name('beranda');
 
-Route::view('/testimoni', 'testimoni')->name('testimoni');
+Route::get('/testimoni', [TestimoniPublikController::class, 'index'])->name('testimoni');
+Route::post('/testimoni', [TestimoniPublikController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('testimoni.store');
 Route::view('/berita', 'berita')->name('berita');
+Route::view('/layanan', 'layanan')->name('layanan');
 Route::get('/mitra', [MitraController::class, 'index'])->name('mitra');
 Route::get('/mitra/{perusahaan}', [MitraController::class, 'show'])->name('mitra.show');
+Route::get('/template', [TemplateDokumenController::class, 'index'])->name('template.index');
+Route::get('/template/{template}/unduh', [TemplateDokumenController::class, 'unduh'])->name('template.unduh');
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 Route::post('/kontak', [KontakController::class, 'kirim'])
     ->middleware('throttle:5,1')
@@ -65,6 +78,32 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
     Route::patch('perusahaan/{perusahaan}/status', [PerusahaanController::class, 'updateStatus'])
         ->name('perusahaan.status');
     Route::resource('perusahaan', PerusahaanController::class);
+
+    Route::get('dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
+    Route::post('dokumen', [DokumenController::class, 'store'])->name('dokumen.store');
+    Route::get('dokumen/{dokumen}/unduh', [DokumenController::class, 'unduh'])->name('dokumen.unduh');
+    Route::delete('dokumen/{dokumen}', [DokumenController::class, 'destroy'])->name('dokumen.destroy');
+    Route::get('template-dokumen', [TemplateDokumenController::class, 'kelola'])->name('template.kelola');
+
+    Route::patch('mou/{mou}/status', [MouController::class, 'updateStatus'])->name('mou.status');
+    Route::resource('mou', MouController::class)->except(['index', 'show']);
+    Route::resource('mou.program', ProgramKerjasamaController::class)
+        ->shallow()
+        ->except(['index', 'show']);
+
+    Route::get('kelola-testimoni', [TestimoniAdminController::class, 'index'])->name('testimoni.kelola');
+    Route::patch('kelola-testimoni/{testimoni}/approve', [TestimoniAdminController::class, 'approve'])->name('testimoni.approve');
+    Route::patch('kelola-testimoni/{testimoni}/reject', [TestimoniAdminController::class, 'reject'])->name('testimoni.reject');
+    Route::patch('kelola-testimoni/{testimoni}/highlight', [TestimoniAdminController::class, 'highlight'])->name('testimoni.highlight');
+    Route::delete('kelola-testimoni/{testimoni}', [TestimoniAdminController::class, 'destroy'])->name('testimoni.destroy');
+});
+
+Route::middleware(['auth', 'role:admin,staff,industri'])->group(function () {
+    Route::get('mou', [MouController::class, 'index'])->name('mou.index');
+    Route::get('mou/{mou}', [MouController::class, 'show'])->name('mou.show');
+
+    Route::patch('rekrutmen/{rekrutmen}/status', [RekrutmenController::class, 'updateStatus'])->name('rekrutmen.status');
+    Route::resource('rekrutmen', RekrutmenController::class)->parameters(['rekrutmen' => 'rekrutmen']);
 });
 
 require __DIR__.'/auth.php';
