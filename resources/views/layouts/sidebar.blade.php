@@ -57,6 +57,11 @@
                     </span>
                 @endif
             </a>
+
+            <a href="{{ route('berita.index') }}"
+               class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition {{ request()->routeIs('berita.*') ? 'bg-white text-primary-dark shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <i class="fa-solid fa-newspaper w-4 text-center"></i> Berita
+            </a>
         @endif
 
         <p class="px-3 pb-2 pt-6 text-[11px] font-semibold uppercase tracking-wider text-white/50">Kerja Sama</p>

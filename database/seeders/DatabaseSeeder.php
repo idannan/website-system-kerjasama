@@ -59,5 +59,7 @@ class DatabaseSeeder extends Seeder
                 'perusahaan_id' => fn () => $perusahaan->random()->id,
             ])
             ->create();
+
+        $this->call(BeritaSeeder::class);
     }
 }

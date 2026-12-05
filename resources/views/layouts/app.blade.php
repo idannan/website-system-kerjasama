@@ -16,6 +16,8 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @stack('styles')
 </head>
 <body class="min-h-screen bg-paper font-sans text-ink antialiased">
     <div x-data="{ sidebarOpen: false }">
@@ -43,5 +45,7 @@
             </main>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>

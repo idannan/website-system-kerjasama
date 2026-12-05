@@ -2,10 +2,13 @@
 
 use App\Enums\MouStatus;
 use App\Enums\RekrutmenStatus;
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\BeritaPublikController;
 use App\Http\Controllers\DokumenController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\MouController;
+use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PerusahaanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramKerjasamaController;
@@ -28,7 +31,8 @@ Route::get('/testimoni', [TestimoniPublikController::class, 'index'])->name('tes
 Route::post('/testimoni', [TestimoniPublikController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('testimoni.store');
-Route::view('/berita', 'berita')->name('berita');
+Route::get('/berita', [BeritaPublikController::class, 'index'])->name('berita');
+Route::get('/berita/{berita:slug}', [BeritaPublikController::class, 'show'])->name('berita.detail');
 Route::view('/layanan', 'layanan')->name('layanan');
 Route::get('/mitra', [MitraController::class, 'index'])->name('mitra');
 Route::get('/mitra/{perusahaan}', [MitraController::class, 'show'])->name('mitra.show');
@@ -69,9 +73,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/pengguna', function () {
-        return view('pengguna');
-    })->name('pengguna.index');
+    Route::resource('pengguna', PenggunaController::class)->except(['show']);
 });
 
 Route::middleware(['auth', 'role:admin,staff'])->group(function () {
@@ -96,6 +98,8 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
     Route::patch('kelola-testimoni/{testimoni}/reject', [TestimoniAdminController::class, 'reject'])->name('testimoni.reject');
     Route::patch('kelola-testimoni/{testimoni}/highlight', [TestimoniAdminController::class, 'highlight'])->name('testimoni.highlight');
     Route::delete('kelola-testimoni/{testimoni}', [TestimoniAdminController::class, 'destroy'])->name('testimoni.destroy');
+
+    Route::resource('kelola-berita', BeritaController::class)->parameters(['kelola-berita' => 'berita'])->names('berita')->except(['show']);
 });
 
 Route::middleware(['auth', 'role:admin,staff,industri'])->group(function () {

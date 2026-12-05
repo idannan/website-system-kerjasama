@@ -23,36 +23,36 @@ class KontakController extends Controller
         }
 
         $data = $request->validate([
-            'nama'      => ['required', 'string', 'max:100'],
-            'instansi'  => ['nullable', 'string', 'max:150'],
-            'email'     => ['required', 'email:rfc', 'max:150'],
-            'telepon'   => ['nullable', 'string', 'max:30'],
+            'nama' => ['required', 'string', 'max:100'],
+            'instansi' => ['nullable', 'string', 'max:150'],
+            'email' => ['required', 'email:rfc', 'max:150'],
+            'telepon' => ['nullable', 'string', 'max:30'],
             'keperluan' => ['required', 'in:Kerja sama / MoU,Rekrutmen siswa dan lulusan,Praktik kerja industri (PKL),Informasi lainnya'],
-            'pesan'     => ['required', 'string', 'min:10', 'max:3000'],
+            'pesan' => ['required', 'string', 'min:10', 'max:3000'],
         ], [
-            'nama.required'      => 'Nama wajib diisi.',
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email belum benar.',
+            'nama.required' => 'Nama wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email belum benar.',
             'keperluan.required' => 'Pilih keperluan Anda.',
-            'keperluan.in'       => 'Pilih keperluan dari daftar yang tersedia.',
-            'pesan.required'     => 'Pesan wajib diisi.',
-            'pesan.min'          => 'Pesan minimal 10 karakter.',
-            'pesan.max'          => 'Pesan maksimal 3000 karakter.',
+            'keperluan.in' => 'Pilih keperluan dari daftar yang tersedia.',
+            'pesan.required' => 'Pesan wajib diisi.',
+            'pesan.min' => 'Pesan minimal 10 karakter.',
+            'pesan.max' => 'Pesan maksimal 3000 karakter.',
         ]);
 
         $isi = "Nama      : {$data['nama']}\n"
-             . 'Instansi  : ' . ($data['instansi'] ?? '-') . "\n"
-             . "Email     : {$data['email']}\n"
-             . 'Telepon   : ' . ($data['telepon'] ?? '-') . "\n"
-             . "Keperluan : {$data['keperluan']}\n\n"
-             . $data['pesan'];
+             .'Instansi  : '.($data['instansi'] ?? '-')."\n"
+             ."Email     : {$data['email']}\n"
+             .'Telepon   : '.($data['telepon'] ?? '-')."\n"
+             ."Keperluan : {$data['keperluan']}\n\n"
+             .$data['pesan'];
 
         try {
             // Atur MAIL_* di .env dan tujuan di config/mail.php atau .env (KONTAK_TUJUAN).
             Mail::raw($isi, function ($m) use ($data) {
                 $m->to(env('KONTAK_TUJUAN', config('mail.from.address')))
-                  ->replyTo($data['email'], $data['nama'])
-                  ->subject('[Kontak BKK] ' . $data['keperluan'] . ' — ' . $data['nama']);
+                    ->replyTo($data['email'], $data['nama'])
+                    ->subject('[Kontak BKK] '.$data['keperluan'].' — '.$data['nama']);
             });
         } catch (\Throwable $e) {
             Log::error('Gagal mengirim pesan kontak', ['error' => $e->getMessage()]);

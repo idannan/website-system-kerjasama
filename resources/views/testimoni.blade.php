@@ -59,6 +59,43 @@
     line-height: 2rem;
     background-image: repeating-linear-gradient(transparent 0, transparent calc(2rem - 1px), #d6e0ef calc(2rem - 1px), #d6e0ef 2rem);
   }
+
+  /* Rekap: karcis arsip dengan sobekan, miring seperti lembar di meja */
+  .stub-wrap { --r: 0deg; --tear: 4.5rem; transform: rotate(var(--r)); filter: drop-shadow(0 12px 14px rgba(15,60,130,.13)); transition: transform .5s cubic-bezier(.2,1.2,.3,1), filter .4s ease; }
+  .stub-wrap:hover { transform: rotate(0deg) translateY(-6px); filter: drop-shadow(0 20px 20px rgba(15,60,130,.2)); }
+  .stub { display: flex; min-height: 8.5rem; background: #fff; border-radius: 10px; overflow: hidden;
+    -webkit-mask: radial-gradient(circle 10px at calc(100% - var(--tear)) 0, #0000 96%, #000) no-repeat, radial-gradient(circle 10px at calc(100% - var(--tear)) 100%, #0000 96%, #000) no-repeat;
+    -webkit-mask-composite: source-in;
+            mask: radial-gradient(circle 10px at calc(100% - var(--tear)) 0, #0000 96%, #000) no-repeat, radial-gradient(circle 10px at calc(100% - var(--tear)) 100%, #0000 96%, #000) no-repeat;
+            mask-composite: intersect; }
+  .stub-main { position: relative; flex: 1; padding: 1.25rem 1.25rem 1.25rem 1.5rem; background-image: radial-gradient(rgba(15,60,130,.07) 1.2px, transparent 1.4px); background-size: 14px 14px; }
+  .stub-main::before { content: ''; position: absolute; left: 0; top: 1.1rem; bottom: 1.1rem; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(#1565c0, #e0925f); }
+  .stub-tear { width: var(--tear); flex: none; display: flex; align-items: center; justify-content: center; border-left: 2px dashed rgba(15,60,130,.28); background: rgba(224,146,95,.12); }
+  .stub-tear span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1; color: #c97c47; transition: transform .5s cubic-bezier(.2,1.2,.3,1); }
+  .stub-wrap:hover .stub-tear span { transform: rotate(180deg) scale(1.15); }
+  .stub-num { background: linear-gradient(120deg, #0b4fa8, #1976d2 55%, #e0925f 130%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .stub-wrap, .stub-tear span { transition: none; } }
+
+  /* Lembar penilaian utama: formulir kertas yang sudah diisi tangan */
+  .lembar { position: relative; background: linear-gradient(180deg, #fff 0%, #fffdf9 100%); }
+  .lembar-kop { border-bottom: 4px double rgba(21,101,192,.28); }
+  .lubang { position: absolute; left: .9rem; width: 15px; height: 15px; border-radius: 50%; background: #edf1f8; box-shadow: inset 0 2px 3px rgba(15,60,130,.35), 0 1px 0 #fff; }
+  .selotip { position: absolute; top: -14px; width: 104px; height: 28px; background: rgba(224,146,95,.38); border: 1px solid rgba(224,146,95,.35);
+    clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 92% 0, 96% 10%, 100% 0, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 8% 100%, 4% 90%, 0 100%); }
+  .isian { font-family: 'Caveat', cursive; font-size: 1.75rem; line-height: 1.1; color: #0b3d91; }
+  .label-form { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(15,30,60,.45); }
+  .catatan { position: relative; padding-left: 1.1rem; border-left: 2px solid rgba(214,92,92,.35); font-family: 'Caveat', cursive; font-size: 1.85rem; line-height: 2rem; color: #0b3d91; }
+  .catatan-kutip { position: absolute; left: -.2rem; top: -1.6rem; font-size: 2.6rem; color: rgba(224,146,95,.35); }
+  .ttd { display: inline-block; animation: signHover 1.3s cubic-bezier(.4,0,.2,1) .7s both; }
+  .skor { position: relative; display: inline-flex; align-items: baseline; justify-content: center; padding: .4rem 1.6rem .2rem; }
+  .skor-angka { font-family: 'Caveat', cursive; font-weight: 600; font-size: 5.5rem; line-height: 1; color: #0b3d91; }
+  .skor-pena { position: absolute; inset: -6px -10px; width: calc(100% + 20px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+  .skor-pena path { fill: none; stroke: #e0925f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pena 1.1s cubic-bezier(.4,0,.2,1) .5s forwards; }
+  @keyframes pena { to { stroke-dashoffset: 0; } }
+  .bintang { display: inline-block; font-size: 1.9rem; transform: rotate(var(--rb, 0deg)); filter: drop-shadow(0 3px 2px rgba(224,146,95,.35)); animation: bintangMuncul .55s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(var(--i) * .09s + .35s); }
+  .bintang.kosong { filter: none; }
+  @keyframes bintangMuncul { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(var(--rb, 0deg)); } }
+  @media (prefers-reduced-motion: reduce) { .ttd, .bintang { animation: none; } .skor-pena path { animation: none; stroke-dashoffset: 0; } }
 </style>
 @endpush
 
@@ -97,14 +134,6 @@
           Pengalaman nyata dari perusahaan yang menerima siswa prakerin, merekrut lulusan, dan menyusun program bersama kami.
         </p>
       </div>
-
-      {{-- Tombol Berikan Testimoni --}}
-      <div class="shrink-0 z-20">
-        <button type="button" @click="modalOpen = true"
-                class="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-heading font-semibold text-white shadow-xl transition hover:bg-[#c97c47] hover:scale-105 active:scale-95">
-          <i class="fa-solid fa-pen-fancy"></i> Berikan Testimoni
-        </button>
-      </div>
     </div>
   </section>
 
@@ -114,70 +143,75 @@
       $nomorUtama = '0' . $utama->id . '/MITRA/' . $utama->created_at->format('Y');
       $bidangUtama = $utama->bidang ?: 'Teknik & Rekayasa';
       $sejakUtama = $utama->created_at->format('Y');
-      $skorRating = $utama->rating ?: 5;
-      $nilaiUtama = [
-        'Disiplin' => $skorRating,
-        'Kemampuan teknis' => max(1, $skorRating - 1),
-        'Komunikasi' => $skorRating,
-        'Kerja sama tim' => $skorRating,
-      ];
     @endphp
     <section class="max-w-7xl mx-auto px-6 -mt-16 relative z-10">
       <figure class="wow animate__fadeInUp relative" data-wow-duration=".9s">
-        <div class="bg-white rounded-md shadow-xl p-7 md:p-10 -rotate-[0.6deg] border-t-8 border-primary">
+        <div class="lembar rounded-md shadow-xl p-7 md:p-10 md:pl-14 -rotate-[0.6deg] border-t-8 border-primary">
+          <span class="selotip left-10 -rotate-3" aria-hidden="true"></span>
+          <span class="selotip right-16 rotate-2 hidden sm:block" aria-hidden="true"></span>
+          <span class="lubang hidden md:block" style="top: 22%" aria-hidden="true"></span>
+          <span class="lubang hidden md:block" style="top: 50%" aria-hidden="true"></span>
+          <span class="lubang hidden md:block" style="top: 78%" aria-hidden="true"></span>
 
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="font-heading font-semibold text-lg text-primary">Lembar penilaian mitra industri</h2>
-            <p class="text-xs text-ink/50">No. {{ $nomorUtama }}</p>
+          {{-- Kop formulir --}}
+          <div class="lembar-kop flex flex-wrap items-end justify-between gap-3 pb-4">
+            <div>
+              <p class="label-form">SMK Kosgoro · Hubungan Industri</p>
+              <h2 class="mt-1 font-heading font-semibold text-xl md:text-2xl text-primary">Lembar penilaian mitra industri</h2>
+            </div>
+            <p class="rounded border border-dashed border-primary/35 px-3 py-1 text-xs font-semibold tracking-wide text-ink/55">No. {{ $nomorUtama }}</p>
           </div>
 
-          <dl class="mt-5 grid sm:grid-cols-3 gap-x-8 gap-y-3 text-sm">
+          {{-- Isian data --}}
+          <dl class="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-5">
             <div>
-              <dt class="text-ink/50 text-xs">Perusahaan</dt>
-              <dd class="font-medium border-b border-dotted border-ink/30 pb-1">{{ $utama->perusahaan }}</dd>
+              <dt class="label-form">Perusahaan</dt>
+              <dd class="isian mt-1 border-b border-dotted border-ink/35 pb-0.5">{{ $utama->perusahaan }}</dd>
             </div>
             <div>
-              <dt class="text-ink/50 text-xs">Penilai</dt>
-              <dd class="font-medium border-b border-dotted border-ink/30 pb-1">{{ $utama->nama }}, {{ $utama->jabatan }}</dd>
+              <dt class="label-form">Penilai</dt>
+              <dd class="isian mt-1 border-b border-dotted border-ink/35 pb-0.5">{{ $utama->nama }}, {{ $utama->jabatan }}</dd>
             </div>
             <div>
-              <dt class="text-ink/50 text-xs">Bidang</dt>
-              <dd class="font-medium border-b border-dotted border-ink/30 pb-1">{{ $bidangUtama }}</dd>
+              <dt class="label-form">Bidang</dt>
+              <dd class="isian mt-1 border-b border-dotted border-ink/35 pb-0.5">{{ $bidangUtama }}</dd>
             </div>
           </dl>
 
-          <div class="mt-8 grid md:grid-cols-[1.5fr,1fr] gap-x-12 gap-y-8">
+          <div class="mt-9 grid md:grid-cols-[1.5fr,1fr] gap-x-12 gap-y-10">
             {{-- Catatan penilai --}}
             <div>
-              <p class="text-xs text-ink/50 mb-2">Catatan penilai</p>
-              <blockquote class="kertas-bergaris font-heading font-medium text-lg text-ink">
-                {{ $utama->isi }}
-              </blockquote>
+              <p class="label-form mb-3">Catatan penilai</p>
+              <div class="catatan">
+                <i class="fa-solid fa-quote-left catatan-kutip" aria-hidden="true"></i>
+                <blockquote class="kertas-bergaris">{{ $utama->isi }}</blockquote>
+              </div>
 
-              <div class="mt-8 max-w-xs">
-                <p class="tulisan-tangan text-4xl text-primary-dark -rotate-3 leading-none">{{ $utama->nama }}</p>
+              <div class="mt-9 max-w-xs">
+                <p class="label-form mb-1"><span class="text-accent">✕</span> Tanda tangan penilai</p>
+                <p class="ttd tulisan-tangan text-5xl text-primary-dark -rotate-3 leading-none">{{ $utama->nama }}</p>
                 <div class="border-t border-ink/30 mt-1 pt-1 text-xs text-ink/60">{{ $utama->jabatan }}, {{ $utama->perusahaan }}</div>
               </div>
             </div>
 
-            {{-- Nilai --}}
-            <div class="md:border-l md:border-dashed md:border-primary/25 md:pl-10">
-              <p class="text-xs text-ink/50 mb-3">Penilaian siswa (skala 1–5)</p>
-              <ul class="space-y-4">
-                @foreach ($nilaiUtama as $aspek => $n)
-                  <li>
-                    <div class="flex justify-between text-sm mb-1.5">
-                      <span>{{ $aspek }}</span>
-                      <span class="font-heading font-semibold text-primary">{{ $n }}/5</span>
-                    </div>
-                    <div class="flex gap-1.5" aria-hidden="true">
-                      @for ($i = 1; $i <= 5; $i++)
-                        <span class="h-2 flex-1 rounded-sm {{ $i <= $n ? 'bg-primary' : 'bg-primary/15' }}"></span>
-                      @endfor
-                    </div>
-                  </li>
-                @endforeach
-              </ul>
+            {{-- Penilaian kepuasan: nilai dilingkari pena, bintang berlompatan --}}
+            @php $ratingUtama = $utama->rating ?: 5; $miringBintang = [-8, 5, -3, 7, -5]; @endphp
+            <div class="md:border-l md:border-dashed md:border-primary/25 md:pl-10 flex flex-col items-start justify-center pb-10 md:pb-14">
+              <p class="label-form mb-5">Penilaian kepuasan</p>
+              <div class="skor" title="Rating: {{ $ratingUtama }}/5">
+                <svg class="skor-pena" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M72 7 C112 5 135 27 131 52 C127 80 98 95 66 93 C30 91 7 70 11 44 C15 19 48 6 86 11"/>
+                </svg>
+                <span class="skor-angka">{{ $ratingUtama }}</span>
+                <span class="tulisan-tangan text-4xl text-ink/45 ml-1">/5</span>
+              </div>
+              <div class="mt-5 flex items-center gap-1.5" aria-hidden="true">
+                @for ($i = 1; $i <= 5; $i++)
+                  <i class="bintang fa-solid fa-star {{ $i <= $ratingUtama ? 'text-amber-400' : 'kosong text-black/10' }}" style="--i: {{ $i }}; --rb: {{ $miringBintang[$i - 1] }}deg"></i>
+                @endfor
+              </div>
+              <p class="mt-3 text-sm text-ink/60"><span class="font-heading font-semibold text-primary">{{ $ratingUtama }} dari 5 Bintang</span></p>
+              <span class="sr-only">Rating {{ $ratingUtama }} dari 5</span>
             </div>
           </div>
         </div>
@@ -195,14 +229,28 @@
   @endif
 
   {{-- ============ REKAP ============ --}}
-  <section class="max-w-7xl mx-auto px-6 pt-20">
-    <div class="wow animate__fadeInUp grid sm:grid-cols-3 border-y border-dashed border-primary/25 divide-y sm:divide-y-0 sm:divide-x divide-dashed divide-primary/25">
+  <section class="max-w-7xl mx-auto px-6 pt-24">
+    @php
+      $ikonRekap = ['fa-handshake', 'fa-user-graduate', 'fa-arrows-rotate'];
+      $miringRekap = ['-1.2deg', '.8deg', '-.6deg'];
+    @endphp
+    <div class="grid sm:grid-cols-3 gap-6 lg:gap-8">
       @foreach ($statistik as $s)
-        <div class="py-5 sm:px-6 sm:first:pl-0 flex items-baseline gap-3">
-          <p class="font-heading font-semibold text-3xl text-primary stat-num">
-            <span data-count="{{ $s['angka'] }}">0</span>{{ $s['suffix'] }}
-          </p>
-          <p class="text-sm text-ink/70">{{ $s['label'] }}</p>
+        <div class="wow animate__fadeInUp" data-wow-delay="{{ $loop->index * 0.15 }}s">
+         <div class="stub-wrap" style="--r: {{ $miringRekap[$loop->index % 3] }}">
+          <div class="stub">
+            <div class="stub-main">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary text-sm">
+                <i class="fa-solid {{ $ikonRekap[$loop->index % 3] }}"></i>
+              </span>
+              <p class="mt-3 font-heading font-bold text-5xl leading-none stat-num stub-num">
+                <span data-count="{{ $s['angka'] }}">0</span>{{ $s['suffix'] }}
+              </p>
+              <p class="mt-2 text-sm text-ink/70">{{ $s['label'] }}</p>
+            </div>
+            <div class="stub-tear"><span>No. 0{{ $loop->iteration }}</span></div>
+          </div>
+         </div>
         </div>
       @endforeach
     </div>
